@@ -2,7 +2,7 @@ import os
 import sys
 
 from PyQt5 import uic
-from PyQt5.QtWidgets import QDialog
+from PyQt5.QtWidgets import QDialog, QMessageBox
 from PyQt5.QtCore import pyqtSlot
 
 # модуль обработки данных из проекта primelist (ЛР1)
@@ -17,8 +17,17 @@ class Dialog(QDialog):
 
     @pyqtSlot()
     def calculate(self):
-        a = int(self.lineEditA.text())
-        b = int(self.lineEditB.text())
+        try:
+            a = int(self.lineEditA.text())
+        except ValueError:
+            QMessageBox.critical(self, "Ошибка", "A должно быть числом")
+            return
+
+        try:
+            b = int(self.lineEditB.text())
+        except ValueError:
+            QMessageBox.critical(self, "Ошибка", "B должно быть числом")
+            return
 
         for n in prime_list(a, b):
             self.listWidget.addItem(str(n))
