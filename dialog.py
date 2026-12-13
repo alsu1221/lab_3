@@ -1,12 +1,7 @@
-import os
-import sys
-
 from PyQt5 import uic
 from PyQt5.QtWidgets import QDialog, QMessageBox
 from PyQt5.QtCore import pyqtSlot
 
-# модуль обработки данных из проекта primelist (ЛР1)
-sys.path.append(os.path.join(os.path.dirname(__file__), "..", "primelist"))
 from primelist import prime_list
 
 
