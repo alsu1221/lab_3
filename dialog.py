@@ -24,5 +24,17 @@ class Dialog(QDialog):
             QMessageBox.critical(self, "Ошибка", "B должно быть числом")
             return
 
+        if a < 1:
+            QMessageBox.critical(self, "Ошибка", "A должно быть натуральным числом")
+            return
+
+        if b < 1:
+            QMessageBox.critical(self, "Ошибка", "B должно быть натуральным числом")
+            return
+
+        if b < a:
+            QMessageBox.critical(self, "Ошибка", "B не должно быть меньше A")
+            return
+
         for n in prime_list(a, b):
             self.listWidget.addItem(str(n))
