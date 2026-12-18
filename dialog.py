@@ -1,3 +1,5 @@
+import os
+
 from PyQt5 import uic
 from PyQt5.QtWidgets import QDialog, QMessageBox
 from PyQt5.QtCore import pyqtSlot
@@ -8,7 +10,7 @@ from primelist import prime_list
 class Dialog(QDialog):
     def __init__(self):
         super().__init__(None)
-        uic.loadUi("dialog.ui", self)
+        uic.loadUi(os.path.join(os.path.dirname(__file__), "dialog.ui"), self)
 
     @pyqtSlot()
     def calculate(self):
