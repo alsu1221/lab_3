@@ -25,7 +25,10 @@ class Dialog(QDialog):
             except ValueError:
                 raise TypeError("B должно быть числом") from None
 
-            for n in prime_list(a, b):
+            primes = prime_list(a, b)
+
+            self.listWidget.clear()
+            for n in primes:
                 self.listWidget.addItem(str(n))
         except Exception as e:
             QMessageBox.critical(self, "Ошибка", str(e))
