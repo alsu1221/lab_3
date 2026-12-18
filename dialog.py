@@ -13,28 +13,26 @@ class Dialog(QDialog):
     @pyqtSlot()
     def calculate(self):
         try:
-            a = int(self.lineEditA.text())
-        except ValueError:
-            QMessageBox.critical(self, "Ошибка", "A должно быть числом")
-            return
+            try:
+                a = int(self.lineEditA.text())
+            except ValueError:
+                raise TypeError("A должно быть числом") from None
 
-        try:
-            b = int(self.lineEditB.text())
-        except ValueError:
-            QMessageBox.critical(self, "Ошибка", "B должно быть числом")
-            return
+            try:
+                b = int(self.lineEditB.text())
+            except ValueError:
+                raise TypeError("B должно быть числом") from None
 
-        if a < 1:
-            QMessageBox.critical(self, "Ошибка", "A должно быть натуральным числом")
-            return
+            if a < 1:
+                raise ValueError("A должно быть натуральным числом")
 
-        if b < 1:
-            QMessageBox.critical(self, "Ошибка", "B должно быть натуральным числом")
-            return
+            if b < 1:
+                raise ValueError("B должно быть натуральным числом")
 
-        if b < a:
-            QMessageBox.critical(self, "Ошибка", "B не должно быть меньше A")
-            return
+            if b < a:
+                raise ValueError("B не должно быть меньше A")
 
-        for n in prime_list(a, b):
-            self.listWidget.addItem(str(n))
+            for n in prime_list(a, b):
+                self.listWidget.addItem(str(n))
+        except Exception as e:
+            QMessageBox.critical(self, "Ошибка", str(e))
