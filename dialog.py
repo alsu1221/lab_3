@@ -23,15 +23,6 @@ class Dialog(QDialog):
             except ValueError:
                 raise TypeError("B должно быть числом") from None
 
-            if a < 1:
-                raise ValueError("A должно быть натуральным числом")
-
-            if b < 1:
-                raise ValueError("B должно быть натуральным числом")
-
-            if b < a:
-                raise ValueError("B не должно быть меньше A")
-
             for n in prime_list(a, b):
                 self.listWidget.addItem(str(n))
         except Exception as e:
